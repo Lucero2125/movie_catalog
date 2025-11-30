@@ -23,7 +23,7 @@ public class UserDetailsServiceImpl implements UserDetailsService {
 
         return new CustomUserDetails(usuario);
     }
-    
+
     public static class CustomUserDetails implements UserDetails {
         private final UsuarioEntity usuario;
 

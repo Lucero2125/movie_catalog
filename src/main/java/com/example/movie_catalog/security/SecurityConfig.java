@@ -1,7 +1,6 @@
 package com.example.movie_catalog.security;
 
 import com.example.movie_catalog.ServiceImpl.UserDetailsServiceImpl;
-import com.example.movie_catalog.ServiceImpl.UserDetailsServiceImpl;
 import com.example.movie_catalog.security.JwtFilter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
@@ -53,10 +52,10 @@ public class SecurityConfig {
         http.csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/v1/auth/login").permitAll()
-                        .requestMatchers("/api/v1/auth/register").hasRole("ADMIN")
-                        .requestMatchers("/api/v1/pelicula/save").hasRole("ADMIN")
-                        .requestMatchers("/api/v1/pelicula/update/**", "/api/v1/pelicula/delete/**").hasRole("ADMIN")
-                        .requestMatchers("/api/v1/pelicula/find/**", "/api/v1/pelicula/all").authenticated()
+                        .requestMatchers("/api/v1/auth/register").hasAuthority("ROLE_ADMIN")
+                        .requestMatchers("/api/v1/pelicula/save").hasAuthority("ROLE_ADMIN")
+                        .requestMatchers("/api/v1/pelicula/update/**", "/api/v1/pelicula/delete/**").hasAuthority("ROLE_ADMIN")
+                        .requestMatchers("/api/v1/pelicula/find/**", "/api/v1/pelicula/all").permitAll()
                         .requestMatchers("/api/v1/calificacion/**").authenticated()
                         .anyRequest().authenticated()
                 )
